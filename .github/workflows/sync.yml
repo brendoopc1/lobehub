@@ -5,9 +5,12 @@ permissions:
   issues: write
   actions: write
 
+# Fork tem commits proprios: o sync anterior (a cada 6h, em "main") falhava sempre.
+# Agora: duas vezes por mes (dias 1 e 16, ~a cada 15 dias), nas branches corretas.
+# Se o merge colidir com os commits proprios, o job falha e avisa por e-mail.
 on:
   schedule:
-    - cron: '0 */6 * * *' # every 6 hours
+    - cron: '0 3 1,16 * *'
   workflow_dispatch:
 
 jobs:
@@ -24,7 +27,7 @@ jobs:
         uses: aormsby/Fork-Sync-With-Upstream-action@v3.4
         with:
           upstream_sync_repo: lobehub/lobehub
-          upstream_sync_branch: main
-          target_sync_branch: main
-          target_repo_token: ${{ secrets.GITHUB_TOKEN }} # automatically generated, no need to set
+          upstream_sync_branch: canary
+          target_sync_branch: canary
+          target_repo_token: ${{ secrets.GITHUB_TOKEN }} # automatico, nao precisa configurar
           test_mode: false
